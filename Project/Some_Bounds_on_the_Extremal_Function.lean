@@ -41,13 +41,14 @@ For this we utilise two helper lemmas. The first one is very precise:
 -/
 lemma Precise_Bound5 (n l : ℕ) (hl : l ≥ 2) (hn : n ≥ 1) :
     @Longest_DS_func ℕ _ n 5 (by norm_num) ≤
-      @psi ℕ _ (Nat.ceil (2 * n)/ l) n + 2 * l * (l - 1) * (Nat.ceil (2 * n)/ l) := by
+      @psi ℕ _ (Nat.ceil ((2 * n : ℚ) / l)) n
+      + 2 * l * (l - 1) * Nat.ceil ((2 * n : ℚ) / l) := by
     -- we skip this proof due to time constraints
   sorry
 
 -- Specializing this precise bound using the upper bound on psi we proved earlier:
-lemma Specialised_Precise_Bound5 (n l : ℕ) (hl : l ≥ 2) (hn : n ≥ 1) (h : l ≤ 2 * n) :
-    let n_l := Nat.ceil (2 * n) / l
+lemma Specialised_Precise_Bound5 (n l : ℕ) (hl : l ≥ 2) (hn : n ≥ 1) :
+    let n_l := Nat.ceil ((2 * n : ℚ) / l)
     @Longest_DS_func ℕ _ n 5 (by norm_num) ≤
       8 * n_l * KlazarAckermann.alpha_omega n_l
       + 8 * n_l
@@ -56,14 +57,9 @@ lemma Specialised_Precise_Bound5 (n l : ℕ) (hl : l ≥ 2) (hn : n ≥ 1) (h : 
       + 2 * l * (l - 1) * n_l := by
   intro n_l
   have : n_l ≥ 1 := by
-    unfold n_l
-    by_contra h_contra
-    simp_all only [ge_iff_le, Nat.ceil_nat, id_eq, not_le, Nat.lt_one_iff, Nat.div_eq_zero_iff]
-    cases h_contra with
-    | inl h_1 =>
-      subst h_1
-      simp_all only [nonpos_iff_eq_zero, OfNat.ofNat_ne_zero]
-    | inr h_2 => linarith
+    have hn' : (0 : ℚ) < n := by exact_mod_cast hn
+    have hl' : (0 : ℚ) < l := by exact_mod_cast (by linarith : 0 < l)
+    exact Nat.ceil_pos.mpr (by positivity)
   have bound1 := Precise_Bound5 n l hl hn
   have bound2 := specialised_psi_upper_bound n_l n this hn
   calc
