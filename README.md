@@ -4,6 +4,8 @@ This repository contains a formalisation, written in Lean 4 with the library Mat
 
 This was my final project for the course *Formalizing Analysis of Algorithms* at ETH Zurich, in the autumn semester of 2025. I later updated it to Lean 4.31.0.
 
+A manuscript on this formalisation is published on aiXiv as [aiXiv:2612.13746](https://aixiv.online/abs/2612.13746), and [a copy](Davenport_Schinzel_Sequences_Manuscript.pdf) is in this repository. The manuscript is under the CC BY 4.0 licence, and the code is under the Apache License 2.0.
+
 ## What is proved
 
 Let $N_s(n)$ be the greatest length of a sequence on at most $n$ symbols that has no two equal consecutive terms and no alternating subsequence *a b a b …* of length $s$. This is the convention of [Klazar](https://kam.mff.cuni.cz/~klazar/maxleng.pdf). Most authors say that such sequences have order $s-2$.
