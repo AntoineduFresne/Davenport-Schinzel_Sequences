@@ -1,5 +1,7 @@
 # Davenport–Schinzel sequences in Lean 4
 
+[![Proof check](https://github.com/AntoineduFresne/Davenport-Schinzel_Sequences/actions/workflows/proof-check.yml/badge.svg?branch=main)](https://github.com/AntoineduFresne/Davenport-Schinzel_Sequences/actions/workflows/proof-check.yml)
+
 This repository contains a formalisation, written in Lean 4 with the library Mathlib, of the elementary theory of Davenport–Schinzel sequences.
 
 This was my final project for the course *Formalizing Analysis of Algorithms* at ETH Zurich, in the autumn semester of 2025. I later updated it to Lean 4.31.0.
@@ -29,7 +31,7 @@ lake exe cache get
 lake build
 ```
 
-The build succeeds and reports the five declarations that use `sorry`. The theorems listed above rest only on the three standard axioms of Lean.
+The build succeeds and reports the five declarations that use `sorry`. The theorems listed above rest only on the three standard axioms of Lean. GitHub repeats this check after every change, and the badge at the top of this page shows the latest result. The badge covers the theorems of the manuscript, and not Klazar's bound.
 
 ## Report
 

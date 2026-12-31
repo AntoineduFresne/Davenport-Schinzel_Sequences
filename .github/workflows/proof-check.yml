@@ -1,0 +1,46 @@
+# This workflow rebuilds the project after every change and checks the axioms of its main theorems.
+name: Proof check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      # This step installs Lean, downloads the compiled files of Mathlib and builds the project.
+      - uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: "false"
+
+      # This step fails if one of these theorems depends on a missing proof or on an unusual axiom.
+      - name: Check the axioms of the main theorems
+        shell: bash
+        run: |
+          cat > Check.lean <<'LEAN'
+          import Project.Some_Bounds_on_the_Extremal_Function
+          import Project.Some_Comp_of_the_Extremal_Function
+          #print axioms General_Bound
+          #print axioms Comp1
+          #print axioms Comp2
+          #print axioms Comp3
+          #print axioms Comp4
+          #print axioms Longest_DS_func_type_independence
+          #print axioms Longest_DS_func_eq_Longest_DS_func_b
+          #print axioms KlazarAckermann.alpha_recursive_relation
+          #print axioms KlazarAckermann.alpha_nested_bound
+          LEAN
+          lake env lean Check.lean | tee axioms.txt
+          if tr -d '\n' < axioms.txt | sed -E 's/propext|Classical\.choice|Quot\.sound//g' | grep -qE '\[[^]]*[A-Za-z]'; then
+            echo "One of these theorems does not rest on the three standard axioms alone."
+            exit 1
+          fi
