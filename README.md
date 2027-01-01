@@ -18,7 +18,7 @@ Let $N_s(n)$ be the greatest length of a sequence on at most $n$ symbols that ha
 
 ## What is not proved
 
-Klazar's bound for $s = 5$, which is the case of order 3, is stated as `Bound5` but not proved. Its proof and the proofs of four auxiliary statements are replaced by `sorry`. None of the theorems above depends on them.
+Klazar's bound for $s = 5$, which is the case of order 3, is stated as `Bound5` but not proved. Its proof and the proofs of three auxiliary statements are replaced by `sorry`. None of the theorems above depends on them. The manuscript counts one more such statement, which was proved afterwards.
 
 ## Checking the proofs
 
@@ -31,7 +31,7 @@ lake exe cache get
 lake build
 ```
 
-The build succeeds and reports the five declarations that use `sorry`. The theorems listed above rest only on the three standard axioms of Lean. GitHub repeats this check after every change, and the badge at the top of this page shows the latest result. The badge covers the theorems of the manuscript, and not Klazar's bound.
+The build succeeds and reports the four declarations that use `sorry`. The theorems listed above rest only on the three standard axioms of Lean. GitHub repeats this check after every change, and the badge at the top of this page shows the latest result. The badge covers the theorems of the manuscript, and not Klazar's bound.
 
 ## Report
 

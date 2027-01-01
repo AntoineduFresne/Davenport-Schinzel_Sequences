@@ -150,8 +150,24 @@ Necessary to define the maximum.
 -/
 lemma psi_sequences_lengths_finite {α : Type} [DecidableEq α] (m n : ℕ) :
    (@psi_sequences_lengths α _ m n).Finite := by
-    -- we skip this proof due to time constraints
-  sorry
+  -- An AI agent wrote this proof. Each of the m pieces has distinct terms, so it has at most n of
+  -- them, and the whole sequence has at most m * n.
+  apply (Set.finite_Icc 0 (m * n)).subset
+  rintro l ⟨u, ⟨⟨splits, hlen, hflat, hchain, _⟩, _, hcount⟩, rfl⟩
+  refine ⟨Nat.zero_le _, ?_⟩
+  have key : ∀ x ∈ splits.map List.length, x ≤ n := by
+    intro x hx
+    obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hx
+    have h1 : distinct_count_by_dedup t = t.length := hchain t ht
+    have hsub : t.Sublist u := by
+      rw [← hflat]
+      exact List.sublist_flatten_of_mem ht
+    rw [← h1]
+    exact le_trans (distinct_count_sublist hsub) hcount
+  have h2 := List.sum_le_card_nsmul (splits.map List.length) n key
+  rw [List.length_map, hlen, smul_eq_mul] at h2
+  rw [← hflat, List.length_flatten]
+  exact h2
 
 -- Non-emptiness condition for ψ(m, n).
 lemma psi_sequences_nonempty {α : Type} [DecidableEq α] (m n : ℕ) :
